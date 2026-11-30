@@ -26,11 +26,15 @@ Aucun fichier du jeu n'est fourni ici : chacun utilise son propre dump.
    VICTORY_KAXUS_MENU=<chemin>\KaxusMenu.dll
    VICTORY_MODS=1
    VICTORY_MODS_NATIVES=<vice-runtime>\victory-natives.txt
+   VICTORY_MODS_MODELS=90
+   VICTORY_MODS_MODELS_FILE=<dossier>\victory-vehicle-models.txt
    ```
+   `VICTORY_MODS_MODELS=90` lit le registre des modèles 90 s après le lancement, une fois le monde chargé. **Sans cette variable, Vehicle > Spawner reste sur « Loading vehicles… ».** La lecture écrit `victory-vehicle-models.txt`. Aux lancements suivants, ce fichier sert de catalogue dès le départ. Autre solution : appuyer une fois sur F7 en jeu, menu fermé.
 4. Vérifier dans le journal (`%LOCALAPPDATA%\victory\logs\`) que ces trois lignes y sont :
    - `kaxus menu: DLL loaded (Insert opens it)`
    - `mods: hooked CTheScripts update`
    - `mods: script commands read … commands=74` (ou plus)
+   - au bout de 90 s : `mods: models written … vehicles=123`
 
 **La DLL et vice-runtime doivent venir de la même époque** : les numéros de commande ci-dessous doivent concorder des deux côtés. Prenez le `main` des deux dépôts ensemble.
 
@@ -113,3 +117,4 @@ Ce sont des RVA de la v1.0.2.1. La liste complète, avec la méthode et le nivea
 | aucune ligne `mods:` | `VICTORY_MODS=1` manque, ou ce runtime n'a pas le module `mods`. |
 | `mods: script commands read commands=0` | `VICTORY_MODS_NATIVES` ne pointe pas vers `victory-natives.txt`. |
 | le menu s'ouvre mais rien ne marche | Runtime sans `mods` (voir le point 3). |
+| Spawner bloqué sur « Loading vehicles… » | `VICTORY_MODS_MODELS=90` manque : l'ajouter, ou appuyer sur F7 en jeu, menu fermé, puis attendre `mods: models written`. |
